@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Custom theme - 国风 color palette */
+@theme {
+  --color-ink-50: #f5efe0;
+  --color-ink-100: #e8dcc8;
+  --color-ink-200: #c9b99a;
+  --color-ink-300: #a89575;
+  --color-ink-400: #8b7355;
+  --color-ink-500: #6d5a3e;
+  --color-ink-600: #4f3f2a;
+  --color-ink-700: #3a2e1e;
+  --color-ink-800: #2d4a3e;
+  --color-ink-900: #1a2c24;
+  --color-jade: #2d4a3e;
+  --color-bronze: #8b7355;
+  --color-paper: #f5efe0;
+  --color-bamboo: #c9b99a;
+  --color-cinnabar: #c04040;
+  --color-vermillion: #b83a2a;
+}
+
+/* 宣纸纹理背景 */
+body {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", "Songti SC", serif;
+  background-color: #f5efe0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(200, 185, 154, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 115, 85, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(45, 74, 62, 0.05) 0%, transparent 50%);
+  min-height: 100vh;
+  margin: 0;
+  color: #2d4a3e;
+}
+
+/* 水墨晕染边框效果 */
+.ink-border {
+  position: relative;
+  border: 1px solid rgba(139, 115, 85, 0.3);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.ink-border:hover {
+  border-color: rgba(139, 115, 85, 0.6);
+  box-shadow: 0 4px 20px rgba(45, 74, 62, 0.1);
+}
+
+/* 弹窗动画 */
+.modal-enter-active {
+  animation: modal-in 0.3s ease-out;
+}
+.modal-leave-active {
+  animation: modal-out 0.2s ease-in;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes modal-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+/* 淡入动画 */
+.fade-enter-active {
+  animation: fade-in 0.3s ease-out;
+}
+.fade-leave-active {
+  animation: fade-out 0.2s ease-in;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
